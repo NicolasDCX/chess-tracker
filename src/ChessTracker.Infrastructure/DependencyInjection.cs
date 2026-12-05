@@ -1,4 +1,5 @@
 using ChessTracker.Core.Abstractions;
+using ChessTracker.Infrastructure.Lichess;
 using ChessTracker.Infrastructure.Persistence;
 using ChessTracker.Infrastructure.Persistence.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -18,6 +19,14 @@ public static class DependencyInjection
         services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<ChessTrackerDbContext>());
         services.AddScoped<IPlayerRepository, PlayerRepository>();
         services.AddScoped<IGameRepository, GameRepository>();
+
+        // HttpClient typé géré par IHttpClientFactory (réutilisation des connexions, pas d'épuisement des sockets).
+        services.AddHttpClient<ILichessClient, LichessClient>(client =>
+        {
+            client.BaseAddress = new Uri(configuration["Lichess:BaseUrl"] ?? "https://lichess.org/");
+            client.Timeout = TimeSpan.FromSeconds(60);
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("ChessTracker/1.0 (portfolio project)");
+        });
 
         return services;
     }
