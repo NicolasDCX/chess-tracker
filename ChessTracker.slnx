@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ChessTracker.Api/ChessTracker.Api.csproj" />
+    <Project Path="src/ChessTracker.Core/ChessTracker.Core.csproj" />
+    <Project Path="src/ChessTracker.Infrastructure/ChessTracker.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ChessTracker.Tests/ChessTracker.Tests.csproj" />
+  </Folder>
+</Solution>
