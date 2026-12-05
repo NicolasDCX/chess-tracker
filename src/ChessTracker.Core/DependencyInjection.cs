@@ -10,6 +10,8 @@ public static class DependencyInjection
     {
         services.TryAddSingleton(TimeProvider.System);
         services.AddScoped<IGameImportService, GameImportService>();
+        services.AddScoped<IPlayerService, PlayerService>();
+        services.AddScoped<IStatsService, StatsService>();
 
         return services;
     }
